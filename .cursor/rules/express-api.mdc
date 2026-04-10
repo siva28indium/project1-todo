@@ -1,0 +1,24 @@
+---
+description: Express API and validation rules for Todo endpoints
+alwaysApply: true
+---
+
+# Express API Conventions
+
+- Keep Todo endpoints under `/api/todos` in `server/src/routes/todos.ts`.
+- Validate request bodies with `zod` before database calls.
+- Return consistent status codes:
+  - `200` for successful reads/updates
+  - `201` for successful creates
+  - `204` for successful deletes
+  - `400` for validation errors
+  - `404` for missing resources
+  - `500` for unexpected server errors
+- Do not swallow errors silently; return a meaningful API error message.
+- Keep route handlers readable and focused; extract helpers when logic grows.
+
+# Data Rules
+
+- `title` is required and non-empty after trim.
+- `eventType` is optional and nullable.
+- `completed` must remain boolean.

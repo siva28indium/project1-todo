@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Builds
+client/dist/
+server/dist/
+
+# Environment (keep secrets local)
+server/.env
+.env
+.env.*.local
+
+# Database
+server/prisma/dev.db
+server/prisma/dev.db-journal
+*.db-journal
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/

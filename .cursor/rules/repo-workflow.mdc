@@ -1,0 +1,22 @@
+---
+description: Monorepo workflow and quality checks for project1-todo
+alwaysApply: true
+---
+
+# Repo Workflow Conventions
+
+- This repository uses npm workspaces: `client` and `server`.
+- Use workspace-aware commands, for example:
+  - `npm run dev`
+  - `npm run build`
+  - `npm run build -w client`
+  - `npm run build -w server`
+- For backend dependency changes, prefer installing with `-w server`.
+- For frontend dependency changes, prefer installing with `-w client`.
+
+# Change Quality
+
+- After meaningful code edits, run the relevant build command(s).
+- Keep README setup/run instructions updated when scripts or ports change.
+- Avoid editing generated files in `dist` manually.
+- Keep changes minimal and aligned to existing project style.

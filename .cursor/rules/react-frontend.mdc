@@ -1,0 +1,20 @@
+---
+description: React frontend conventions for the Todo UI
+alwaysApply: true
+---
+
+# React Frontend Conventions
+
+- Use TypeScript React functional components and hooks.
+- Keep routing with `react-router-dom` in `client/src/App.tsx` unless extracting to dedicated route files.
+- Use the existing `api<T>()` helper for frontend API calls instead of ad-hoc `fetch`.
+- Preserve the Todo data shape: `id`, `title`, `eventType`, `completed`, `createdAt`.
+- Keep UI intuitive and accessible: labels for inputs, clear button text, keyboard-friendly controls.
+- For loading/error/empty states, always render user-friendly messages.
+- Prefer small, focused components if `App.tsx` grows too large.
+
+# Styling
+
+- Use Tailwind utility classes in JSX for new UI.
+- Keep styling consistent with the current slate/indigo visual system.
+- Avoid introducing additional UI frameworks unless explicitly requested.

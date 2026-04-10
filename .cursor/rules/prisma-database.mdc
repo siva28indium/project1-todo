@@ -1,0 +1,22 @@
+---
+description: Prisma and SQLite workflow conventions
+alwaysApply: true
+---
+
+# Prisma and Database Conventions
+
+- Keep schema updates in `server/prisma/schema.prisma`.
+- Use Prisma migrations for model changes; do not manually edit the SQLite DB.
+- Maintain the `Todo` model fields unless requirements change:
+  - `id` (cuid primary key)
+  - `title` (required string)
+  - `eventType` (optional string)
+  - `completed` (boolean default false)
+  - `createdAt` (datetime default now)
+- Regenerate Prisma client after schema changes via migration workflow.
+- Keep `DATABASE_URL` in `server/.env` as a relative SQLite path.
+
+# Safety
+
+- Avoid destructive database resets unless explicitly requested.
+- Preserve existing migration history in `server/prisma/migrations`.
